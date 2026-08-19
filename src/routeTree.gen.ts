@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as EvacuationRouteImport } from './routes/evacuation'
+import { Route as FloodPredictionRouteImport } from './routes/flood-prediction'
+import { Route as LiveMapRouteImport } from './routes/live-map'
+import { Route as RainfallDataRouteImport } from './routes/rainfall-data'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as RiverMonitorRouteImport } from './routes/river-monitor'
+import { Route as SafeZonesRouteImport } from './routes/safe-zones'
+import { Route as SatelliteViewRouteImport } from './routes/satellite-view'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvacuationRoute = EvacuationRouteImport.update({
+  id: '/evacuation',
+  path: '/evacuation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FloodPredictionRoute = FloodPredictionRouteImport.update({
+  id: '/flood-prediction',
+  path: '/flood-prediction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveMapRoute = LiveMapRouteImport.update({
+  id: '/live-map',
+  path: '/live-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RainfallDataRoute = RainfallDataRouteImport.update({
+  id: '/rainfall-data',
+  path: '/rainfall-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiverMonitorRoute = RiverMonitorRouteImport.update({
+  id: '/river-monitor',
+  path: '/river-monitor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafeZonesRoute = SafeZonesRouteImport.update({
+  id: '/safe-zones',
+  path: '/safe-zones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SatelliteViewRoute = SatelliteViewRouteImport.update({
+  id: '/satellite-view',
+  path: '/satellite-view',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/evacuation': typeof EvacuationRoute
+  '/flood-prediction': typeof FloodPredictionRoute
+  '/live-map': typeof LiveMapRoute
+  '/rainfall-data': typeof RainfallDataRoute
+  '/reports': typeof ReportsRoute
+  '/river-monitor': typeof RiverMonitorRoute
+  '/safe-zones': typeof SafeZonesRoute
+  '/satellite-view': typeof SatelliteViewRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/evacuation': typeof EvacuationRoute
+  '/flood-prediction': typeof FloodPredictionRoute
+  '/live-map': typeof LiveMapRoute
+  '/rainfall-data': typeof RainfallDataRoute
+  '/reports': typeof ReportsRoute
+  '/river-monitor': typeof RiverMonitorRoute
+  '/safe-zones': typeof SafeZonesRoute
+  '/satellite-view': typeof SatelliteViewRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/evacuation': typeof EvacuationRoute
+  '/flood-prediction': typeof FloodPredictionRoute
+  '/live-map': typeof LiveMapRoute
+  '/rainfall-data': typeof RainfallDataRoute
+  '/reports': typeof ReportsRoute
+  '/river-monitor': typeof RiverMonitorRoute
+  '/safe-zones': typeof SafeZonesRoute
+  '/satellite-view': typeof SatelliteViewRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/evacuation'
+    | '/flood-prediction'
+    | '/live-map'
+    | '/rainfall-data'
+    | '/reports'
+    | '/river-monitor'
+    | '/safe-zones'
+    | '/satellite-view'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alerts'
+    | '/evacuation'
+    | '/flood-prediction'
+    | '/live-map'
+    | '/rainfall-data'
+    | '/reports'
+    | '/river-monitor'
+    | '/safe-zones'
+    | '/satellite-view'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/alerts'
+    | '/evacuation'
+    | '/flood-prediction'
+    | '/live-map'
+    | '/rainfall-data'
+    | '/reports'
+    | '/river-monitor'
+    | '/safe-zones'
+    | '/satellite-view'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
+  EvacuationRoute: typeof EvacuationRoute
+  FloodPredictionRoute: typeof FloodPredictionRoute
+  LiveMapRoute: typeof LiveMapRoute
+  RainfallDataRoute: typeof RainfallDataRoute
+  ReportsRoute: typeof ReportsRoute
+  RiverMonitorRoute: typeof RiverMonitorRoute
+  SafeZonesRoute: typeof SafeZonesRoute
+  SatelliteViewRoute: typeof SatelliteViewRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evacuation': {
+      id: '/evacuation'
+      path: '/evacuation'
+      fullPath: '/evacuation'
+      preLoaderRoute: typeof EvacuationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flood-prediction': {
+      id: '/flood-prediction'
+      path: '/flood-prediction'
+      fullPath: '/flood-prediction'
+      preLoaderRoute: typeof FloodPredictionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live-map': {
+      id: '/live-map'
+      path: '/live-map'
+      fullPath: '/live-map'
+      preLoaderRoute: typeof LiveMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rainfall-data': {
+      id: '/rainfall-data'
+      path: '/rainfall-data'
+      fullPath: '/rainfall-data'
+      preLoaderRoute: typeof RainfallDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/river-monitor': {
+      id: '/river-monitor'
+      path: '/river-monitor'
+      fullPath: '/river-monitor'
+      preLoaderRoute: typeof RiverMonitorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safe-zones': {
+      id: '/safe-zones'
+      path: '/safe-zones'
+      fullPath: '/safe-zones'
+      preLoaderRoute: typeof SafeZonesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/satellite-view': {
+      id: '/satellite-view'
+      path: '/satellite-view'
+      fullPath: '/satellite-view'
+      preLoaderRoute: typeof SatelliteViewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
+  EvacuationRoute: EvacuationRoute,
+  FloodPredictionRoute: FloodPredictionRoute,
+  LiveMapRoute: LiveMapRoute,
+  RainfallDataRoute: RainfallDataRoute,
+  ReportsRoute: ReportsRoute,
+  RiverMonitorRoute: RiverMonitorRoute,
+  SafeZonesRoute: SafeZonesRoute,
+  SatelliteViewRoute: SatelliteViewRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
