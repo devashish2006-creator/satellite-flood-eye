@@ -46,8 +46,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Dashboard() {
-  const [river, setRiver] = useState(rivers[0]);
-  const [model, setModel] = useState(models[0]);
+  const [river, setRiver] = useState(rivers[0]!);
+  const [model, setModel] = useState(models[0]!);
 
   return (
     <DashboardShell>
