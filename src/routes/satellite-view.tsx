@@ -28,7 +28,7 @@ export const Route = createFileRoute("/satellite-view")({
       },
     ],
   }),
-  component: SatelliteView;
+  component: SatelliteView,
 });
 
 function SatelliteView() {
