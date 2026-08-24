@@ -17,7 +17,9 @@ let loadPromise: Promise<void> | null = null;
 function loadGoogleMaps(apiKey: string): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (loadPromise) return loadPromise;
-  if (window.google?.maps?.importLibrary) return (loadPromise = Promise.resolve());
+  if (typeof window.google?.maps?.importLibrary === "function") {
+    return (loadPromise = Promise.resolve());
+  }
 
   loadPromise = new Promise<void>((resolve, reject) => {
     const w = window as unknown as Record<string, unknown>;
