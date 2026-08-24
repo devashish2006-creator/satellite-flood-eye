@@ -121,9 +121,6 @@ const STATIONS: Array<Omit<MonitoringStation, "position"> & { offset: Offset }> 
     id: "station-03",
     name: "Station #03 — Downstream Gauge",
     status: "offline",
-    waterLevel: undefined,
-    rainfall: undefined,
-    flowRate: undefined,
     offset: { dLat: -0.03, dLng: 0.056 },
   },
 ];
